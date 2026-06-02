@@ -134,17 +134,10 @@ export function AddFlightPage() {
     setHasUnsavedChanges(true);
   }, []);
 
-  const attemptLeave = useCallback(
-    (action: () => void) => {
-      if (hasUnsavedChanges) {
-        setPendingNavigation(() => action);
-        setShowDiscardModal(true);
-      } else {
-        action();
-      }
-    },
-    [hasUnsavedChanges],
-  );
+  const attemptLeave = useCallback((action: () => void) => {
+    setPendingNavigation(() => action);
+    setShowDiscardModal(true);
+  }, []);
 
   const handleReturnToEdit = () => {
     setShowDiscardModal(false);
